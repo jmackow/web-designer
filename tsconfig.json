@@ -20,9 +20,8 @@
     "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": true,
 
-    "types": ["node", "vitest/globals"],
+    "types": ["node", "vitest/globals", "vite/client"],
 
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }

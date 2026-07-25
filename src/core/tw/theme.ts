@@ -78,7 +78,9 @@ export function extractRules(css: string): CssRuleSummary[] {
   root.walkRules((rule) => {
     if (rule.selector.trim() === ':root') return;
     const declarations: { prop: string; value: string }[] = [];
-    rule.walkDecls((d) => declarations.push({ prop: d.prop, value: d.value }));
+    rule.walkDecls((d) => {
+      declarations.push({ prop: d.prop, value: d.value });
+    });
     out.push({ selector: rule.selector, declarations });
   });
   return out;
