@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Site — Home</title>
+
+  <!-- Tailwind via CDN: zero build step (Tailwind v4 browser build). -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- ==========================================================
+       Header. Note the deliberately "unusual" class order below —
+       the editor must never reorder or reformat this.
+       ========================================================== -->
+  <header class="site-header  px-6 border-b flex border-slate-200 items-center justify-between py-4">
+    <a href="index.html" class="font-bold tracking-tight text-lg">Sample<span class="text-sky-600">Site</span></a>
+
+    <nav class='flex gap-6 text-sm'>
+      <a href="index.html" class="hover:text-sky-600 text-slate-600">Home</a>
+      <a href="about.html" class="text-slate-600 hover:text-sky-600">About</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero-section px-6 py-24 text-center">
+      <h1 class="text-5xl font-bold tracking-tight text-slate-900 mb-4 md:text-6xl">
+        Files on disk are the source of truth.
+      </h1>
+      <p class="mx-auto max-w-2xl text-lg text-slate-600 lede">
+        Edit visually. The HTML stays hand-written, the diffs stay tiny, and nothing
+        you wrote gets reformatted behind your back.
+      </p>
+
+      <div class="mt-10 flex gap-4 justify-center">
+        <a href="about.html"
+           class="rounded-md bg-sky-600 px-5 py-3 text-white font-medium hover:bg-sky-700">
+          Learn more
+        </a>
+        <a href="#features" class="rounded-md px-5 py-3 font-medium border border-slate-300 hover:bg-slate-50">
+          Features
+        </a>
+      </div>
+    </section>
+
+    <!-- Feature grid. `feature-card` and `u-stack` are project classes,
+         not Tailwind — they must survive every edit untouched. -->
+    <section id="features" class="px-6 py-16 bg-slate-50">
+      <div class="mx-auto max-w-5xl grid gap-8 md:grid-cols-3">
+
+        <article class="feature-card u-stack rounded-lg bg-white p-6 border border-slate-200">
+          <h2 class="text-xl font-semibold mb-2">Surgical edits</h2>
+          <p class="text-slate-600 text-sm">One class change is one token in the diff. Nothing else moves.</p>
+        </article>
+
+        <article class="feature-card u-stack rounded-lg bg-white p-6 border border-slate-200">
+          <h2 class="text-xl font-semibold mb-2">Nothing dropped</h2>
+          <p class="text-slate-600 text-sm">Classes the editor doesn't recognise are shown, never removed.</p>
+        </article>
+
+        <article class="feature-card u-stack rounded-lg bg-white p-6 border border-slate-200">
+          <h2 class="text-xl font-semibold mb-2">Plain output</h2>
+          <p class="text-slate-600 text-sm">HTML and Tailwind. No framework, no build step, no lock-in.</p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="px-6 py-10 text-sm text-slate-500 border-t border-slate-200">
+    <p>&copy; 2026 Sample Site. Hand-written HTML.</p>
+  </footer>
+
+</body>
+</html>
