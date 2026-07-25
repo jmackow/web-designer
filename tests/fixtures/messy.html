@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Messy fixture</title>
+  <!-- a comment in the head that must survive every edit -->
+</head>
+<body class="bg-white">
+
+  <!-- Single-quoted attribute value -->
+  <div id='panel' class='rounded-lg   p-4 bg-slate-100'>
+    <p class="text-sm text-slate-600">Single quotes, and a run of spaces inside the class list.</p>
+  </div>
+
+  <!-- Unquoted attribute value -->
+  <span class=badge>unquoted</span>
+
+  <!-- No class attribute at all -->
+  <section id="bare">
+    <h2>Heading with no classes</h2>
+  </section>
+
+  <!-- Multi-line class attribute with deliberate indentation -->
+  <article
+    class="feature-card
+           p-6
+           rounded-lg
+           bg-white"
+    data-role="card"
+  >
+    <h3 class="text-xl font-semibold">Card</h3>
+  </article>
+
+  <!-- Variants, arbitrary values, important markers, unknown classes -->
+  <button class="px-4 py-2 hover:bg-sky-700 md:px-6 dark:bg-slate-800 text-[15px] !font-bold wobble-effect">
+    Press
+  </button>
+
+  <!-- Duplicate utility in the same slot: the later one wins -->
+  <div class="p-2 text-slate-500 p-8">duplicated padding</div>
+
+  <!-- Negative margin and an arbitrary colour -->
+  <div class="-mt-4 bg-[#0af] text-white">negative margin</div>
+
+  <!-- Uppercase attribute name -->
+  <div CLASS="uppercase-attr p-1">upper</div>
+
+  <!-- Void element with classes, and a template whose content is inert -->
+  <img src="assets/x.png" alt="" class="w-10 h-10 rounded-full">
+  <template id="tmpl"><li class="p-1">templated</li></template>
+
+  <!-- Entity and ampersand-bearing arbitrary variant -->
+  <div class="[&amp;>*]:mt-2 grid">arbitrary variant</div>
+
+</body>
+</html>
