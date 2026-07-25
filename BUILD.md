@@ -1,9 +1,13 @@
+> **READ FIRST — this whole message is your spec.** §A is your task; §0–§14 below it is the detailed spec it refers to. **Your very first step: save this entire message verbatim as `BUILD.md` in the repo root and commit it**, so the spec lives in the repo and the PR. Then carry out §A. Wherever §A or the spec says "this file," it means this message. Don't wait for confirmation.
+
+---
+
 # Visual HTML Editor — Build Spec + Claude Code Kickoff
 
 A local, AI-assisted visual editor for hand-written HTML/Tailwind websites.
 Think "Framer, but the files stay plain HTML/CSS and it works like VS Code with a Claude panel open."
 
-> **How to use this file (autonomous cloud run):** commit this file to your GitHub repo, then start a Claude Code **web session** (claude.ai/code) against that repo and paste the task in §A. It runs headless on Anthropic's cloud VM; monitor from the mobile app. It opens a PR you review and run locally on your PC. Everything below §A (§0–§14) is the spec it works from.
+> **How to use this (autonomous cloud run):** start a Claude Code **web session** (claude.ai/code) against an empty GitHub repo and paste this whole message as the task. It runs headless on Anthropic's cloud VM; monitor from the mobile app. It commits this spec as `BUILD.md`, builds M1–M4, and opens a PR you review and run locally on your PC.
 
 ---
 
