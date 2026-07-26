@@ -29,7 +29,12 @@ npm run build      # typecheck + renderer bundle + Electron bundles
 npm test           # 115 Vitest cases
 npm run lint
 npm run verify     # all three
+npm run smoke      # end-to-end: drives the real Electron window and checks the file on disk
 ```
+
+`npm run smoke` needs a display and a built app (`npm run build` first); on a headless Linux box use
+`xvfb-run -a npm run smoke`. It opens the sample, edits it through the UI, asserts the change landed
+as a one-token diff, and restores the file.
 
 The test suite is the proof that edits are surgical: it drives the source-mapping engine and the
 inspector's class logic over fixture files and asserts that each change lands on disk as a

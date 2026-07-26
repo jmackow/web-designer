@@ -26,6 +26,7 @@ npm run build      # typecheck + renderer bundle + Electron main/preload bundles
 npm test           # 115 Vitest cases
 npm run lint
 npm run verify     # lint + typecheck + test
+npm run smoke      # end-to-end: drives the real Electron window (see below)
 ```
 
 All of `npm install && npm run build && npm test` pass from a clean clone.
@@ -71,6 +72,27 @@ inner runs of spaces, single quotes and multi-line class attributes all preserve
 ten-edits-in-a-row run that checks only the intended tokens ever move. `tests/session.test.ts`
 exercises the main process for real — it copies the sample site to a temp dir, starts the preview
 server, fetches both modes over HTTP and writes an edit through to disk.
+
+## Runtime verification (added after the first build)
+
+`npm run smoke` (`tests/e2e/smoke.mjs`) launches the actual Electron app with Playwright and drives
+it: opens the sample, checks the Edit-mode copy is annotated while the file on disk is not, clicks
+an element in the preview, selects `header` in the layers tree, changes Padding X in the inspector,
+and then reads the file back — asserting a one-token `px-6` → `px-12` diff with class order and
+comments intact. It restores the sample byte-for-byte afterwards and writes screenshots to
+`tests/e2e/shots/`. 18 checks, all passing.
+
+It needs a display and Electron's binary. On a headless Linux box:
+
+```bash
+npm run build && xvfb-run -a npm run smoke
+```
+
+**It immediately found a real bug that 115 unit tests and a clean typecheck had all missed:** the
+inspector rendered a Radix `SelectLabel` outside a `SelectGroup`, which throws — so selecting *any*
+element blanked the entire window. Fixed by wrapping the grouped options in `SelectGroup`
+(`src/app/components/inspector-controls.tsx`). This is exactly the class of failure the headless
+build could not have caught, and the reason the harness now lives in the repo.
 
 ## Decisions
 
@@ -121,7 +143,11 @@ Judgement calls made while building, per §A.
     live DOM: the preview is then always showing the file that is now on disk, which is the whole
     premise. Scroll position is captured from the overlay and restored on reload in Edit mode; in
     View mode there is no overlay to report it, so switching modes returns to the top.
-15. **Elements with no source location** (implied `<tbody>`, a synthesised `<head>`) get no id and
+15. **The e2e harness drives the bundled sample and restores it** rather than working on a temp
+    copy, because "Open the sample project" is the real path a user takes and there is no IPC to
+    open an arbitrary folder without the OS dialog. It writes the pristine contents back in a
+    `finally` block.
+16. **Elements with no source location** (implied `<tbody>`, a synthesised `<head>`) get no id and
     no annotation — they don't exist in the file, so they can't be edited surgically. Their
     children are walked normally.
 
