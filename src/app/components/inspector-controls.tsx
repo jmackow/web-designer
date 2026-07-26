@@ -13,6 +13,7 @@ import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectLabel,
   SelectSeparator,
@@ -126,14 +127,17 @@ export function ScaleSlotControl({ slot, state, scales, onChange }: SlotControlP
         {slot.allowNegative && (
           <>
             <SelectSeparator />
-            <SelectLabel>negative</SelectLabel>
-            {options
-              .filter((option) => /^[\d.]/.test(option.value))
-              .map((option) => (
-                <SelectItem key={`-${option.value}`} value={`-${option.value}`}>
-                  -{option.label}
-                </SelectItem>
-              ))}
+            {/* Radix requires Label to live inside a Group. */}
+            <SelectGroup>
+              <SelectLabel>negative</SelectLabel>
+              {options
+                .filter((option) => /^[\d.]/.test(option.value))
+                .map((option) => (
+                  <SelectItem key={`-${option.value}`} value={`-${option.value}`}>
+                    -{option.label}
+                  </SelectItem>
+                ))}
+            </SelectGroup>
           </>
         )}
         <SelectSeparator />
@@ -212,19 +216,24 @@ export function ColorSlotControl({ slot, state, scales, onChange }: SlotControlP
         <SelectContent>
           <SelectItem value={NONE}>unset</SelectItem>
           <SelectSeparator />
-          <SelectLabel>special</SelectLabel>
-          {scales.specialColors.map((color) => (
-            <SelectItem key={color} value={color}>
-              {color}
-            </SelectItem>
-          ))}
+          {/* Radix requires Label to live inside a Group. */}
+          <SelectGroup>
+            <SelectLabel>special</SelectLabel>
+            {scales.specialColors.map((color) => (
+              <SelectItem key={color} value={color}>
+                {color}
+              </SelectItem>
+            ))}
+          </SelectGroup>
           <SelectSeparator />
-          <SelectLabel>palette</SelectLabel>
-          {families.map((name) => (
-            <SelectItem key={name} value={name}>
-              {name}
-            </SelectItem>
-          ))}
+          <SelectGroup>
+            <SelectLabel>palette</SelectLabel>
+            {families.map((name) => (
+              <SelectItem key={name} value={name}>
+                {name}
+              </SelectItem>
+            ))}
+          </SelectGroup>
           <SelectSeparator />
           <SelectItem value={CUSTOM}>custom…</SelectItem>
         </SelectContent>
