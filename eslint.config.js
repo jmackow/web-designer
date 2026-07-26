@@ -8,9 +8,13 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    // Build/dev scripts are plain Node ESM.
+    // Build/dev scripts are plain Node ESM. The e2e harness also evaluates
+    // snippets inside the app's renderer, so it sees browser globals too.
     files: ['**/*.mjs', '**/*.js'],
-    languageOptions: { ecmaVersion: 2022, globals: globals.node },
+    languageOptions: {
+      ecmaVersion: 2022,
+      globals: { ...globals.node, ...globals.browser },
+    },
   },
   {
     files: ['**/*.{ts,tsx}'],
