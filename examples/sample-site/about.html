@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Site — About</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white text-slate-900 antialiased">
+
+  <header class="site-header px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+    <a href="index.html" class="text-lg font-bold tracking-tight">Sample<span class="text-sky-600">Site</span></a>
+    <nav class="flex gap-6 text-sm">
+      <a href="index.html" class="text-slate-600 hover:text-sky-600">Home</a>
+      <a href="about.html" class="text-sky-600">About</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-6 py-16">
+
+    <!-- A multi-line class attribute, on purpose: the editor must keep the
+         line breaks and indentation exactly as written. -->
+    <h1
+      class="mb-6
+             text-4xl
+             font-bold
+             tracking-tight"
+    >About this sample</h1>
+
+    <p class="prose-ish text-slate-600 mb-4">
+      This folder is a plain static site. There is no config file, no manifest and no
+      build step &mdash; opening the folder is all it takes to make it a project.
+    </p>
+
+    <p class="text-slate-600 mb-4 prose-ish">
+      A few classes here are deliberately not Tailwind at all
+      (<code class="rounded bg-slate-100 px-1 py-0.5 text-sm">prose-ish</code>,
+      <code class="rounded bg-slate-100 px-1 py-0.5 text-sm">u-stack</code>,
+      <code class="rounded bg-slate-100 px-1 py-0.5 text-sm">site-header</code>),
+      and a couple use arbitrary values
+      (<code class="rounded bg-slate-100 px-1 py-0.5 text-sm">text-[15px]</code>).
+    </p>
+
+    <blockquote class="border-l-4 border-sky-600 pl-4 text-[15px] italic text-slate-500 my-8">
+      The visual editor is a lens over the files, not a replacement for them.
+    </blockquote>
+
+    <ul class="u-stack list-disc pl-6 text-slate-600 space-y-2">
+      <li class="text-sm">Comments stay put.</li>
+      <li class="text-sm">Class order stays put.</li>
+      <li class="text-sm">Unknown classes stay put.</li>
+    </ul>
+
+  </main>
+
+  <footer class="px-6 py-10 text-sm text-slate-500 border-t border-slate-200">
+    <p>&copy; 2026 Sample Site. Hand-written HTML.</p>
+  </footer>
+
+</body>
+</html>

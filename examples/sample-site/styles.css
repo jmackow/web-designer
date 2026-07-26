@@ -1,0 +1,44 @@
+/* Project tokens. The style browser (M7) reads these as CSS variables. */
+:root {
+  --brand: #0284c7;
+  --brand-ink: #0369a1;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --radius: 0.5rem;
+  --measure: 65ch;
+}
+
+/* Hand-written project classes. These are not Tailwind utilities, so the
+   inspector shows them in the "unknown classes" bucket — visible, editable,
+   and never dropped. */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.u-stack > * + * {
+  margin-block-start: 0.75rem;
+}
+
+.feature-card {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.08);
+}
+
+.prose-ish {
+  max-width: var(--measure);
+  line-height: 1.7;
+}
+
+.lede {
+  text-wrap: balance;
+}
